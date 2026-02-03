@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 3.5rem;
+            border-radius: 24px;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06));
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid rgba(255, 255, 255, 0.8);
+            animation: typing 4.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(255, 255, 255, 0.9); }
+        }
+
+        .heart {
+            font-size: 4rem;
+            margin: 1rem 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            z-index: 100;
+            box-shadow: 0 0 25px rgba(118, 75, 162, 0.7);
+            animation: yesGlow 2s ease-in-out infinite;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.12) translateY(-2px);
+            box-shadow: 0 9px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes yesGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(118, 75, 162, 0.7); }
+            50% { box-shadow: 0 0 32px rgba(244, 143, 177, 1); }
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: absolute;
+            transition: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .photo-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            padding: 6px;
+            background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+            transform: rotate(-3deg);
+            animation: floatPhoto 5s ease-in-out infinite;
+        }
+
+        .photo-frame::after {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.55);
+            pointer-events: none;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        @keyframes floatPhoto {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(-1deg); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .celebration.show {
+            display: flex;
+        }
+
+        .celebration h2 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: bounce 0.5s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f5576c;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        <p class="subtitle">Because every love song suddenly started to make sense the day I met you. 💌</p>
+        <div class="heart">💕</div>
+
+        <div class="photo-wrapper">
+            <!-- Replace the src below with your own photo file, e.g. images/us.jpg -->
+            <div class="photo-frame">
+                <!-- Save your image in this folder as breathe.png (or rename below to match your file) -->
+                <img src="breath.png" alt="Breathe">
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">Yes! 💖</button>
+            <button class="btn btn-no" id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <h2>Yay! You Made My Day! 💕💖💕</h2>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+        const floatingHearts = document.getElementById('floatingHearts');
+
+        // Create floating hearts
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            floatingHearts.appendChild(heart);
+        }
+
+        const container = document.querySelector('.container');
+        
+        // Initialize button position within container
+        function initializeButtonPosition() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Start button near the center-right of container
+            noBtnPosition.x = containerRect.left + containerRect.width * 0.6;
+            noBtnPosition.y = containerRect.top + containerRect.height * 0.7;
+            
+            // Ensure it's within bounds
+            if (noBtnPosition.x > containerRect.right - btnRect.width) {
+                noBtnPosition.x = containerRect.right - btnRect.width - 10;
+            }
+            if (noBtnPosition.y > containerRect.bottom - btnRect.height) {
+                noBtnPosition.y = containerRect.bottom - btnRect.height - 10;
+            }
+            
+            noBtn.style.left = noBtnPosition.x + 'px';
+            noBtn.style.top = noBtnPosition.y + 'px';
+        }
+
+        let noBtnPosition = {
+            x: 0,
+            y: 0
+        };
+
+        let velocity = { x: 0, y: 0 };
+        const repulsionStrength = 0.3;
+        const roamSpeed = 2;
+        const friction = 0.95;
+
+        // Initialize button position after page load
+        window.addEventListener('load', initializeButtonPosition);
+        initializeButtonPosition();
+
+        // Mouse position tracking
+        let mousePos = { x: 0, y: 0 };
+
+        document.addEventListener('mousemove', (e) => {
+            mousePos.x = e.clientX;
+            mousePos.y = e.clientY;
+        });
+
+        // Roaming behavior
+        function roam() {
+            const angle = Math.random() * Math.PI * 2;
+            velocity.x += Math.cos(angle) * 0.5;
+            velocity.y += Math.sin(angle) * 0.5;
+        }
+
+        // Repulsion from mouse
+        function repelFromMouse() {
+            const dx = noBtnPosition.x - mousePos.x;
+            const dy = noBtnPosition.y - mousePos.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 300) {
+                const force = (300 - distance) / 300;
+                velocity.x += (dx / distance) * repulsionStrength * force;
+                velocity.y += (dy / distance) * repulsionStrength * force;
+            }
+        }
+
+        // Boundary checking - keep button within container area
+        function checkBoundaries() {
+            const btnRect = noBtn.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const margin = 5;
+            
+            // Calculate boundaries relative to container
+            const minX = containerRect.left + margin;
+            const maxX = containerRect.right - btnRect.width - margin;
+            const minY = containerRect.top + margin;
+            const maxY = containerRect.bottom - btnRect.height - margin;
+
+            if (noBtnPosition.x < minX) {
+                noBtnPosition.x = minX;
+                velocity.x *= -0.5;
+            }
+            if (noBtnPosition.x > maxX) {
+                noBtnPosition.x = maxX;
+                velocity.x *= -0.5;
+            }
+            if (noBtnPosition.y < minY) {
+                noBtnPosition.y = minY;
+                velocity.y *= -0.5;
+            }
+            if (noBtnPosition.y > maxY) {
+                noBtnPosition.y = maxY;
+                velocity.y *= -0.5;
+            }
+        }
+
+        // Animation loop
+        function animate() {
+            // Add random roaming
+            if (Math.random() < 0.1) {
+                roam();
+            }
+
+            // Repel from mouse
+            repelFromMouse();
+
+            // Apply velocity with friction
+            velocity.x *= friction;
+            velocity.y *= friction;
+
+            // Limit max speed
+            const maxSpeed = 12;
+            const speed = Math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y);
+            if (speed > maxSpeed) {
+                velocity.x = (velocity.x / speed) * maxSpeed;
+                velocity.y = (velocity.y / speed) * maxSpeed;
+            }
+
+            // Update position
+            noBtnPosition.x += velocity.x;
+            noBtnPosition.y += velocity.y;
+
+            // Check boundaries
+            checkBoundaries();
+
+            // Apply position
+            noBtn.style.left = noBtnPosition.x + 'px';
+            noBtn.style.top = noBtnPosition.y + 'px';
+
+            requestAnimationFrame(animate);
+        }
+
+        // Start animation
+        animate();
+
+        // Yes button click
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('show');
+            
+            // Create confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = ['#f5576c', '#667eea', '#764ba2', '#f093fb', '#4facfe'][Math.floor(Math.random() * 5)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        });
+
+        // No button click - make it harder to click
+        noBtn.addEventListener('click', () => {
+            // Give it a big push away
+            const angle = Math.random() * Math.PI * 2;
+            velocity.x += Math.cos(angle) * 15;
+            velocity.y += Math.sin(angle) * 15;
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Recalculate position relative to container
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Keep button within container bounds
+            if (noBtnPosition.x < containerRect.left) {
+                noBtnPosition.x = containerRect.left + 10;
+            }
+            if (noBtnPosition.x > containerRect.right - btnRect.width) {
+                noBtnPosition.x = containerRect.right - btnRect.width - 10;
+            }
+            if (noBtnPosition.y < containerRect.top) {
+                noBtnPosition.y = containerRect.top + 10;
+            }
+            if (noBtnPosition.y > containerRect.bottom - btnRect.height) {
+                noBtnPosition.y = containerRect.bottom - btnRect.height - 10;
+            }
+            
+            checkBoundaries();
+        });
+    </script>
+</body>
+</html>
